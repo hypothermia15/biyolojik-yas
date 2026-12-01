@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://miracbarisusta.com/biyolojik-yas/">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Rutin kan tahlilinizdeki dokuz değerden PhenoAge yöntemiyle biyolojik yaşınızı hesaplayın. Hesaplama tamamen tarayıcınızda yapılır; verileriniz hiçbir yere gönderilmez.">
+  <link rel="icon" href="shared/assets/favicon.svg" type="image/svg+xml">
+
+  <title>Biyolojik yaş hesaplayıcı (PhenoAge) | Doç. Dr. Miraç Barış Usta</title>
+
+  <link rel="stylesheet" href="shared/embed.css">
+  <link rel="stylesheet" href="uyarlama.css">
+  <script src="shared/card-kit.js"></script>
+  <script src="share-card.js"></script>
+  <script src="phenoage.js"></script>
+</head>
+<body>
+  <nav class="ust-gezinme" aria-label="Site">
+    <a href="/">miracbarisusta.com</a> <span aria-hidden="true">›</span> <a href="/rehberler/">Rehberler</a>
+  </nav>
+
+  <h1>Biyolojik yaş hesaplayıcı</h1>
+
+  <p>Aşağıdaki kan tahlili sonuçlarınız varsa, ‘PhenoAge’ adlı yöntemle ‘biyolojik yaşınızı’ tahmin edebilirsiniz. PhenoAge, takvim yaşınızı ve rutin tahlillerdeki dokuz değeri bir araya getirerek, aynı ölüm riskini taşıyan ortalama bir insanın kaç yaşında olacağını hesaplar.</p>
+
+  <p>Bu sayfa verilerinizi saklamaz. Bütün hesaplamalar sizin tarayıcınızda yapılır. Ortak kullanılan bir cihazdaysanız sonucu kaydetmeden önce bir kez daha düşünün.</p>
+
+  <details class="nasil">
+    <summary>Değerleri nereden bulurum?</summary>
+    <p>Dokuz değerin tamamı rutin tahlillerde yer alır: <strong>albümin, kreatinin, glukoz, CRP ve ALP</strong> biyokimya panelinde, <strong>lökosit (WBC), lenfosit yüzdesi (LYM%), MCV ve RDW</strong> tam kan sayımında (hemogram). Türkiye’deki laboratuvarların çoğunun kullandığı birimler varsayılan olarak seçilidir (albümin g/dL, kreatinin ve glukoz mg/dL, CRP mg/L, lökosit 10³/µL). Tahlil sonucunuzdaki birim farklıysa yanındaki listeden değiştirin. Ondalık için virgül ya da nokta kullanabilirsiniz.</p>
+    <p>RDW için laboratuvarınız RDW-CV (%) ve RDW-SD (fL) olmak üzere iki değer veriyorsa <strong>RDW-CV (%)</strong> değerini girin. Sonuçta hs-CRP ve CRP aynı testi ölçer; hangisi varsa onu kullanabilirsiniz.</p>
+  </details>
+
+  <div id="phenoAgeForm" class="bioageform">
+    <code>Bu form JavaScript ile çalışır. Lütfen JavaScript’i açık bir tarayıcı kullanın. Form verilerinizi saklamaz ve rahatsız edici hiçbir şey yapmaz.</code>
+  </div>
+
+  <div id="resultWarnings"></div>
+
+  <div id="shareSection" style="display: none;">
+    <div id="shareCardContainer"></div>
+    <div class="share-buttons">
+      <button id="downloadImageBtn" data-action="download-card"></button>
+      <button id="nativeShareBtn" data-action="share-card" style="display: none;"></button>
+    </div>
+    <p id="shareImageNote" class="share-image-note"></p>
+  </div>
+
+  <div id="saveSection" style="display: none;"></div>
+
+  <section class="uyarlayan-notu" aria-labelledby="notlar-baslik">
+    <h2 id="notlar-baslik">Uyarlayanın notları</h2>
+    <ul>
+      <li><strong>Yalnızca yetişkinler için.</strong> PhenoAge, 20 yaş ve üzerindeki yetişkinlerin verisiyle geliştirilmiş ve 20–84 yaş arasında doğrulanmıştır. Çocuk ve ergenlerde kullanılamaz; bu sürüm 20 yaşından küçükler için sonuç vermez.</li>
+      <li><strong>Akut hastalık sonucu yükseltir.</strong> Yakın zamanda geçirilen bir enfeksiyon, iltihap ya da yaralanma CRP’yi ve lökosit sayısını geçici olarak artırır; bu da biyolojik yaşı olduğundan yüksek gösterir. En anlamlı sonuç, kendinizi iyi hissettiğiniz bir dönemde alınan tahlilden elde edilir.</li>
+      <li><strong>Düşük CRP değerleri sonucu değiştirmez.</strong> Özgün hesaplayıcıda belirtildiği gibi model, modelin geliştirildiği NHANES III çalışmasındaki ölçüm alt sınırı olan 0,22 mg/dL (2,2 mg/L) altındaki CRP değerlerini bu sınıra eşit sayar.</li>
+      <li><strong>Bir tahmin, tanı değil.</strong> Hesaplanan yaş ve yıllık risk, ABD toplum verisinden türetilmiş istatistiksel tahminlerdir; tek bir insanın geleceğini öngörmez. Tek bir tahlilde değerler doğal olarak dalgalanır. Sonucunuzu ya da tahlil değerlerinizi hekiminizle birlikte değerlendirin.</li>
+      <li>Hesaplayıcının yöntemi, katsayıları ve hesaplama kodu özgün çalışmadaki gibidir. Uyarlamada yapılan değişiklikler <a href="https://github.com/hypothermia15/biyolojik-yas/blob/yayin/UYARLAMA.md">uyarlama notlarında</a> listelenmiştir.</li>
+    </ul>
+  </section>
+
+  <section class="kaynaklar" aria-labelledby="kaynaklar-baslik">
+    <h2 id="kaynaklar-baslik">Kaynaklar</h2>
+    <ol>
+      <li>Levine ME, Lu AT, Quach A, ve ark. An epigenetic biomarker of aging for lifespan and healthspan. <i>Aging (Albany NY)</i>. 2018;10(4):573-591. <a href="https://doi.org/10.18632/aging.101414">doi:10.18632/aging.101414</a></li>
+      <li>Liu Z, Kuo PL, Horvath S, Crimmins E, Ferrucci L, Levine M. A new aging measure captures morbidity and mortality risk across diverse subpopulations from NHANES IV: A cohort study. <i>PLoS Med</i>. 2018;15(12):e1002718. <a href="https://doi.org/10.1371/journal.pmed.1002718">doi:10.1371/journal.pmed.1002718</a></li>
+    </ol>
+  </section>
+
+  <footer class="kunye">
+    <p>Özgün çalışma: <a href="https://thelongevityinitiative.org">The Longevity Initiative</a>, <a href="https://github.com/ajsteele/bioage">Biological age calculators</a> (CC0 1.0). Uyarlayan: Doç. Dr. Miraç Barış Usta (Aralık 2026). Özgün yazarlar bu uyarlamayı incelemiş ya da onaylamış değildir.</p>
+    <p>Eğitim ve bilgilendirme amaçlıdır; tıbbi tavsiye, tanı ya da tedavi yerine geçmez.</p>
+  </footer>
+</body>
+</html>

@@ -66,6 +66,9 @@ var DEFAULT_LOGO_URL = '../../shared/assets/li-logo-horizontal-white.svg';
 var logoPromise = null;
 
 function loadLogo(url) {
+  // Uyarlama: kartta The Longevity Initiative logosu kullanılmıyor (uyarlama
+  // onlar tarafından onaylanmış değildir); kart logosuz çizilir.
+  if (!url) return Promise.resolve(null);
   if (logoPromise) return logoPromise;
   logoPromise = new Promise(function(resolve) {
     var img = new Image();
@@ -202,7 +205,7 @@ function drawTopRow(ctx, eyebrowLayout, logoLayout, logo, eyebrowText) {
   var L = eyebrowLayout;
   ctx.fillStyle = white(L.alpha);
   ctx.font = font(L.weight, L.size, MONO);
-  drawTracked(ctx, eyebrowText.toUpperCase(), L.x, L.midY, L.tracking, 'left');
+  drawTracked(ctx, eyebrowText.toLocaleUpperCase('tr'), L.x, L.midY, L.tracking, 'left');
 
   if (logo) {
     var G = logoLayout;

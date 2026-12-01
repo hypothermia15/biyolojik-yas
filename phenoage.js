@@ -44,7 +44,12 @@ function t(key) {
 // a field.
 function capitalizeFirst(s) {
   if (!s) return s;
-  return s.charAt(0).toUpperCase() + s.slice(1);
+  return s.charAt(0).toLocaleUpperCase('tr') + s.slice(1);
+}
+
+// Türkçe ondalık ayırıcı: görüntülenen sayılarda nokta yerine virgül (uyarlama).
+function ondalik(x) {
+  return String(x).replace('.', ',');
 }
 
 // Join a list with commas and a final conjunction, e.g.
@@ -54,7 +59,8 @@ function joinAndList(items) {
   if (items.length === 1) return items[0];
   var conj = t('list_and');
   if (items.length === 2) return items[0] + ' ' + conj + ' ' + items[1];
-  return items.slice(0, -1).join(', ') + ', ' + conj + ' ' + items[items.length - 1];
+  // Türkçede 've'den önce virgül konmaz (uyarlama).
+  return items.slice(0, -1).join(', ') + ' ' + conj + ' ' + items[items.length - 1];
 }
 
 // --- Config loading ---
@@ -469,8 +475,10 @@ var localeDecimal = (function() {
 
 function parseInput(value) {
   if (value === '' || value == null) return NaN;
-  if (localeDecimal === ',' && typeof value === 'string') {
-    value = value.replace(/,/g, '.');
+  // Uyarlama: Türkçe kullanıcılar ondalık için virgül yazar; tarayıcı dili ne
+  // olursa olsun virgül ondalık ayırıcı olarak kabul edilir.
+  if (typeof value === 'string') {
+    value = value.trim().replace(/,/g, '.');
   }
   return Number(value);
 }
@@ -662,9 +670,9 @@ function formatRangeInUnit(canonicalValue, unitIndex, formTest, context) {
   var displayVal = fromCanonical(canonicalValue, unit, formTest.id, context);
   if (displayVal == null || isNaN(displayVal)) return '?';
   // Use sensible precision: more decimals for small numbers
-  if (displayVal < 0.1) return displayVal.toPrecision(2);
-  if (displayVal < 10) return displayVal.toFixed(2);
-  if (displayVal < 100) return displayVal.toFixed(1);
+  if (displayVal < 0.1) return ondalik(displayVal.toPrecision(2));
+  if (displayVal < 10) return ondalik(displayVal.toFixed(2));
+  if (displayVal < 100) return ondalik(displayVal.toFixed(1));
   return displayVal.toFixed(0);
 }
 
@@ -884,7 +892,14 @@ function calculateResult() {
   var age = calculateAge(dob, testDate);
   if (age < 0 || age > 150) {
     showNoResult(noticeHTML('error',
-      t('error_prefix', t('error_age_out_of_range', age.toFixed(1)))));
+      t('error_prefix', t('error_age_out_of_range', ondalik(age.toFixed(1))))));
+    return;
+  }
+
+  // Uyarlama: PhenoAge 20 yaş ve üzeri NHANES III yetişkinlerinden türetildi;
+  // çocuk ve ergenlerde (ve 20 yaşından küçük gençlerde) sonuç üretilmez.
+  if (age < 20) {
+    showNoResult(noticeHTML('error', t('error_age_under_20', ondalik(age.toFixed(1)))));
     return;
   }
 
@@ -972,7 +987,7 @@ function calculateResult() {
   var band = imputationBand(phenoAge, age, defaultedIds);
   var bioageText = (band && band.high > band.low)
     ? t('result_list_bioage_range', figure(band.low), figure(band.high))
-    : t('result_list_bioage_point', figure(phenoAge.toFixed(1)));
+    : t('result_list_bioage_point', figure(ondalik(phenoAge.toFixed(1))));
   lines.push('<p class="result-headline">' + bioageText + '.</p>');
 
   // Is the result outside anything seen in the NHANES III population? If so it
@@ -996,6 +1011,11 @@ function calculateResult() {
       { title: t('notice_warning_label') }));
   }
 
+  // Uyarlama: model 20–84 yaşta doğrulandı (Liu ve ark., 2018).
+  if (age >= 85) {
+    notices.push(noticeHTML('warning', t('result_age_over_84')));
+  }
+
   // Imputed markers make the estimate approximate.
   if (defaultCount > 0) {
     var severe = defaultCount >= Math.ceil(totalTests / 3);
@@ -1009,7 +1029,7 @@ function calculateResult() {
   // as "good" implied the reverse for older — which is what made a broken
   // "1067 years older" look like a mild caution rather than the error it was.
   var accelRounded = Math.round(acceleration);
-  var chronoFigure = figure(age.toFixed(1));
+  var chronoFigure = figure(ondalik(age.toFixed(1)));
   var accelText;
   if (accelRounded < -1) {
     accelText = t('result_chrono_accel_younger', chronoFigure, figure(Math.abs(accelRounded)));
@@ -1024,13 +1044,13 @@ function calculateResult() {
   // as noise. Follows the chronological-age sentence directly, in the same
   // paragraph, rather than a new line — it is the next clause of the same
   // thought, not a separate point.
-  var oneInN = Math.round(parseFloat((1 / riskOfDeath).toPrecision(3))).toLocaleString();
+  var oneInN = Math.round(parseFloat((1 / riskOfDeath).toPrecision(3))).toLocaleString('tr-TR');
   var riskText;
   if (riskOfDeath * 100 < 0.1) {
     riskText = t('result_list_risk_low', figure(t('result_one_in', oneInN)));
   } else {
     var riskPct = formatSigFigs(riskOfDeath * 100, 2);
-    riskText = t('result_list_risk', figure(riskPct + '%'), figure(t('result_one_in', oneInN)));
+    riskText = t('result_list_risk', figure(t('percent_format', ondalik(riskPct))), figure(t('result_one_in', oneInN)));
   }
   lines.push('<p>' + accelText + ' ' + riskText + '</p>');
 
@@ -1056,7 +1076,7 @@ function calculateResult() {
 // on the two buttons are shared with every calculator — see card-kit.js's
 // CARD_EXPORT, getShareCanvas, downloadCard, shareCard and initShareButtons.
 
-var shareCardFilename = 'my-biological-age.' + CARD_EXPORT.ext;
+var shareCardFilename = 'biyolojik-yasim.' + CARD_EXPORT.ext;
 
 // The strings the canvas renderer needs, so all the i18n stays on this side and
 // share-card.js knows nothing about the string table.
@@ -1108,7 +1128,7 @@ function generateShareCard(bioAge, chronAge) {
   var roundedBio = Math.round(bioAge);
   var flooredChrono = Math.floor(chronAge);
   var badge = badgeTextFor(roundedBio, flooredChrono);
-  shareCardFilename = 'my-biological-age-phenoage-' +
+  shareCardFilename = 'biyolojik-yasim-phenoage-' +
     roundedBio + '-' + flooredChrono + '.' + CARD_EXPORT.ext;
   canvas.setAttribute('aria-label', t('card_aria_label', roundedBio, flooredChrono, badge));
 
@@ -1268,7 +1288,7 @@ function createFormElements() {
     storageDiv.className = noticeClass('neutral', ['muted']);
     storageDiv.id = 'storageNotice';
     storageDiv.innerHTML = t('storage_restored') + ' ' +
-      '<a href="#" onclick="clearLocalStorage(); return false;">' + t('storage_clear_link') + '</a>';
+      '<a href="#" data-action="clear-storage">' + t('storage_clear_link') + '</a>';
     formDiv.appendChild(storageDiv);
   }
 
@@ -1291,7 +1311,7 @@ function createFormElements() {
   dobInput.setAttribute('type', 'date');
   dobInput.setAttribute('id', 'dob');
   dobInput.setAttribute('max', getTodayString());
-  dobInput.setAttribute('oninput', 'calculateResult()');
+  dobInput.addEventListener('input', function() { calculateResult(); });
   if (saved && saved.dob) dobInput.value = saved.dob;
   var dobRow = createFieldRow('dob', t('label_dob'), dobInput, csvBtn);
   if (saved && saved.isLegacy) {
@@ -1312,7 +1332,7 @@ function createFormElements() {
   // check in calculateResult agree, grace day included. Set to plain "today"
   // the browser silently rejected the grace day before our logic ever ran.
   testdateInput.setAttribute('max', toDateString(latestAllowedTestDate()));
-  testdateInput.setAttribute('oninput', 'calculateResult()');
+  testdateInput.addEventListener('input', function() { calculateResult(); });
   testdateInput.value = (saved && saved.testdate) ? saved.testdate : getTodayString();
   var testdateRow = createFieldRow('testdate', t('label_test_date'), testdateInput);
   testdateRow.classList.add('field-group-end');
@@ -1330,7 +1350,7 @@ function createFormElements() {
   csvFileInput.setAttribute('id', 'csvFileInput');
   csvFileInput.setAttribute('accept', '.csv');
   csvFileInput.style.display = 'none';
-  csvFileInput.setAttribute('onchange', 'handleCSVUpload(this)');
+  csvFileInput.addEventListener('change', function() { handleCSVUpload(this); });
   formDiv.appendChild(csvFileInput);
 
   for (var i = 0; i < formTests.length; i++) {
@@ -1344,7 +1364,7 @@ function createFormElements() {
     input.setAttribute('id', formTests[i].id);
     input.setAttribute('inputmode', 'decimal');
     input.setAttribute('placeholder', t('placeholder'));
-    input.setAttribute('oninput', 'clearDefaultStyling(this); calculateResult(); updateDefaultsButton()');
+    input.addEventListener('input', function() { clearDefaultStyling(this); calculateResult(); updateDefaultsButton(); });
     // Restore from anchor — match by test id, not array index
     var savedTest = null;
     if (saved) {
@@ -1359,7 +1379,7 @@ function createFormElements() {
     var select = document.createElement('select');
     select.setAttribute('id', formTests[i].id + 'Unit');
     select.setAttribute('aria-label', t('label_units_for', formTests[i].name));
-    select.setAttribute('oninput', 'calculateResult()');
+    select.addEventListener('input', function() { calculateResult(); });
     for (var j = 0; j < formTests[i].units.length; j++) {
       var option = document.createElement('option');
       option.textContent = formTests[i].units[j];
@@ -1513,7 +1533,7 @@ function buildSaveControl(id) {
     input.id = 'resultLink';
     input.className = 'result-link-input';
     input.readOnly = true;
-    input.setAttribute('onclick', 'this.select()');
+    input.addEventListener('click', function() { this.select(); });
     row.appendChild(input);
     var copy = document.createElement('button');
     copy.type = 'button';
@@ -1629,6 +1649,19 @@ function fillMissingWithDefaults() {
     var testDef = findTestDef(formTests[i].id);
     var canonicalUnit = testDef && testDef.canonical_unit;
     var unitSelect = document.getElementById(formTests[i].id + 'Unit');
+    // Uyarlama: yüzde dönüşümü olmayan testlerde ortalama, kullanıcının seçili
+    // birimine (ör. albümin g/dL, glukoz mg/dL) çevrilerek yazılır.
+    var bmFill = findModelBiomarker(formTests[i].id);
+    var hasPctTransform = bmFill && bmFill.transform &&
+      bmFill.transform.indexOf('percentage_of:') === 0;
+    if (!hasPctTransform && unitSelect && unitSelect.selectedIndex >= 0) {
+      var selUnit = unitSelect.options[unitSelect.selectedIndex].text;
+      var conv = fromCanonical(canonicalDefault, selUnit, formTests[i].id, null);
+      if (conv != null && !isNaN(conv)) {
+        canonicalDefault = conv;
+        canonicalUnit = null;
+      }
+    }
     if (canonicalUnit) {
       for (var j = 0; j < unitSelect.options.length; j++) {
         if (unitSelect.options[j].text === canonicalUnit) {
@@ -1644,7 +1677,7 @@ function fillMissingWithDefaults() {
     else if (canonicalDefault < 100) rounded = canonicalDefault.toFixed(1);
     else rounded = canonicalDefault.toFixed(0);
 
-    input.value = rounded;
+    input.value = ondalik(rounded);
     input.classList.add('default-value');
     filled++;
   }
@@ -1677,7 +1710,8 @@ function downloadCSV() {
     var input = document.getElementById(formTests[i].id);
     var unitSelect = document.getElementById(formTests[i].id + 'Unit');
     var unit = unitSelect.options[unitSelect.selectedIndex].text;
-    var value = input.classList.contains('default-value') ? 'auto' : input.value;
+    // Uyarlama: virgüllü ondalık CSV sütunlarını bozmasın diye noktaya çevrilir.
+    var value = input.classList.contains('default-value') ? 'auto' : input.value.trim().replace(/,/g, '.');
     lines.push(formTests[i].id + ',' + value + ',' + unit);
   }
 
@@ -1863,8 +1897,19 @@ function clearLocalStorage() {
 
 // --- Startup ---
 
+// Uyarlama: sitenin içerik güvenlik politikası (CSP) satır içi olay
+// işleyicilerine izin vermediği için tıklamalar buradan bağlanır.
+document.addEventListener('click', function(e) {
+  var el = e.target.closest ? e.target.closest('[data-action]') : null;
+  if (!el) return;
+  var action = el.getAttribute('data-action');
+  if (action === 'clear-storage') { e.preventDefault(); clearLocalStorage(); }
+  else if (action === 'download-card') { downloadShareCard(); }
+  else if (action === 'share-card') { nativeShare(); }
+});
+
 window.onload = function() {
-  loadStrings('en').then(function() {
+  loadStrings('tr').then(function() {
     return loadConfig();
   }).then(function() {
     createFormElements();

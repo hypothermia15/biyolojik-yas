@@ -1,0 +1,10 @@
+"test_id","name","canonical_unit","normal_low","normal_high","plausible_low","plausible_high"
+"albumin","albümin","g/L",34,49,26,54
+"creatinine","kreatinin","µmol/L",43.14,119.5191,34.6535,212.8713
+"glucose","glukoz","mmol/L",4.0515,10.434,3.108,16.2615
+"crp","C-reaktif protein (CRP)","mg/dL",0,1.98,0,4.2175
+"wbc","lökosit sayısı (WBC)","10⁹/L",3.9,12.2,2.65,16.7905
+"lymphocyte","lenfosit","%",16.7,51.8,7.9232,67.9362
+"mcv","ortalama eritrosit hacmi (MCV)","fL",76.6,99.3662,63.3607,108.3
+"rcdw","eritrosit dağılım genişliği (RDW)","%",11.85,15.9,11.3,19.1
+"ap","alkalen fosfataz (ALP)","U/L",45,153,29,241.217

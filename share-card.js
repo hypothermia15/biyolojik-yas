@@ -193,7 +193,7 @@ function drawScale(ctx, tone, opts) {
   // by the wider of the two, so they stay aligned with each other.
   var bx = pos(opts.bioAge);
   var bioValue = String(opts.bioAge);
-  var bioLabel = opts.bioLabel.toUpperCase();
+  var bioLabel = opts.bioLabel.toLocaleUpperCase('tr');
   ctx.font = font(700, S.bio.valueSize, SANS);
   var bioW = measureTracked(ctx, bioValue, 0);
   ctx.font = font(400, S.bio.labelSize, MONO);
@@ -215,7 +215,7 @@ function drawScale(ctx, tone, opts) {
   // overlap at any x. Hiding it only ever cost the card half its comparison.
   var cx = pos(opts.chronoAge);
   var chronoValue = String(opts.chronoAge);
-  var chronoLabel = opts.chronoLabel.toUpperCase();
+  var chronoLabel = opts.chronoLabel.toLocaleUpperCase('tr');
   ctx.font = font(700, S.chrono.valueSize, SANS);
   var chronoW = measureTracked(ctx, chronoValue, 0);
   ctx.font = font(400, S.chrono.labelSize, MONO);

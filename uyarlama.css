@@ -1,0 +1,56 @@
+/* Türkçe uyarlamaya özgü stiller (Doç. Dr. Miraç Barış Usta, 2026).
+   Özgün hesaplayıcı bir iframe içinde çalışacak biçimde tasarlandığı için
+   bağımsız sayfada okunabilir bir genişlik ve sayfa kenar boşluğu eklenir. */
+
+body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 18px 48px;
+  box-sizing: border-box;
+}
+
+.ust-gezinme {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  color: var(--calc-text-muted);
+}
+.ust-gezinme a { color: var(--calc-link); text-decoration: none; }
+.ust-gezinme a:hover { text-decoration: underline; }
+
+details.nasil {
+  margin: 1rem 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--calc-card-border);
+  background: var(--calc-card-bg);
+  border-radius: 8px;
+}
+details.nasil summary { cursor: pointer; font-weight: 600; }
+details.nasil p { margin: 0.6rem 0 0; line-height: 1.55; }
+
+.uyarlayan-notu {
+  margin-top: 2.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #b26a00;
+  background: #fff6e5;
+  border-radius: 6px;
+}
+.uyarlayan-notu h2,
+.kaynaklar h2 { font-size: 1.15rem; margin: 0 0 0.6rem; }
+.uyarlayan-notu ul { margin: 0; padding-left: 1.2rem; }
+.uyarlayan-notu li { margin: 0.45rem 0; line-height: 1.55; }
+.uyarlayan-notu a,
+.kaynaklar a,
+.kunye a { color: var(--calc-link); }
+
+.kaynaklar { margin-top: 2rem; }
+.kaynaklar ol { padding-left: 1.2rem; }
+.kaynaklar li { margin: 0.4rem 0; line-height: 1.5; font-size: 0.95rem; overflow-wrap: anywhere; }
+
+.kunye {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--calc-border);
+  font-size: 0.88rem;
+  color: var(--calc-text-muted);
+  line-height: 1.5;
+}
