@@ -2,7 +2,7 @@
 
 Rutin kan tahlilindeki dokuz değerden ve takvim yaşından PhenoAge yöntemiyle biyolojik yaşı hesaplayan, tamamen tarayıcıda çalışan bir sayfa. The Longevity Initiative'in [Biological age calculators](https://github.com/ajsteele/bioage) çalışmasının (CC0 1.0) Türkçe uyarlamasıdır.
 
-Yayında: https://miracbarisusta.com/biyolojik-yas/
+Canlı sayfa: https://hypothermia15.github.io/biyolojik-yas/ · Sitede: https://miracbarisusta.com/biyolojik-yas/
 
 Yapılan değişiklikler için [UYARLAMA.md](UYARLAMA.md) dosyasına bakın.
 
