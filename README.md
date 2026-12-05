@@ -1,3 +1,6 @@
+> [!TIP]
+> **Canlı Uygulama (GitHub Pages):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/biyolojik-yas/) · **Tüm 27 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler) *(12 Aralık 2026 itibarıyla [miracbarisusta.com](https://miracbarisusta.com/rehberler/)'da da yayında)*
+
 # Biyolojik yaş hesaplayıcı (PhenoAge)
 
 Rutin kan tahlilindeki dokuz değerden ve takvim yaşından PhenoAge yöntemiyle biyolojik yaşı hesaplayan, tamamen tarayıcıda çalışan bir sayfa. The Longevity Initiative'in [Biological age calculators](https://github.com/ajsteele/bioage) çalışmasının (CC0 1.0) Türkçe uyarlamasıdır.
