@@ -2,10 +2,11 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="canonical" href="https://miracbarisusta.com/biyolojik-yas/">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f8f7f4">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="Rutin kan tahlilinizdeki dokuz değerden PhenoAge yöntemiyle biyolojik yaşınızı hesaplayın. Hesaplama tamamen tarayıcınızda yapılır; verileriniz hiçbir yere gönderilmez.">
   <link rel="icon" href="shared/assets/favicon.svg" type="image/svg+xml">
 
@@ -21,19 +22,35 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="shared/embed.css">
-  <link rel="stylesheet" href="uyarlama.css">
+  <link rel="stylesheet" href="uyarlama.css?v=2">
   <script src="shared/card-kit.js"></script>
   <script src="share-card.js"></script>
   <script src="phenoage.js"></script>
+  <script src="gorsel-ek.js?v=2" defer></script>
 </head>
 <body>
-  <nav class="ust-gezinme" aria-label="Site">
-    <a href="/">miracbarisusta.com</a> <span aria-hidden="true">›</span> <a href="/rehberler/">Rehberler</a>
-  </nav>
+  <header class="ust-bar">
+    <nav class="ust-gezinme" aria-label="Site">
+      <a href="/">miracbarisusta.com</a> <span aria-hidden="true">›</span> <a href="/rehberler/">Rehberler</a>
+    </nav>
+    <div class="ust-arac">
+      <div class="tema-grup" role="group" aria-label="Okuma teması">
+        <button type="button" data-tema="light" aria-pressed="true" title="Açık tema"><span aria-hidden="true">☀</span><span class="t-ad"> Açık</span></button>
+        <button type="button" data-tema="sepia" aria-pressed="false" title="Sepya tema"><span aria-hidden="true">◐</span><span class="t-ad"> Sepya</span></button>
+        <button type="button" data-tema="dark" aria-pressed="false" title="Koyu tema"><span aria-hidden="true">☾</span><span class="t-ad"> Koyu</span></button>
+      </div>
+      <button type="button" class="yazi-btn" id="yazi-btn" title="Yazı boyutu" aria-label="Yazı boyutu">Aa</button>
+    </div>
+  </header>
 
   <h1>Biyolojik yaş hesaplayıcı</h1>
 
   <p>Aşağıdaki kan tahlili sonuçlarınız varsa, ‘PhenoAge’ adlı yöntemle ‘biyolojik yaşınızı’ tahmin edebilirsiniz. PhenoAge, takvim yaşınızı ve rutin tahlillerdeki dokuz değeri bir araya getirerek, aynı ölüm riskini taşıyan ortalama bir insanın kaç yaşında olacağını hesaplar.</p>
+
+  <figure class="kapak-levha">
+    <img src="assets/img/kapak-levha.jpg" alt="9 rutin biyokimya ve hemogram belirteci ile biyolojik kronometre görsel levhası" width="1200" height="675" loading="eager">
+    <figcaption>5 biyokimya + 4 hemogram belirteci · Levine PhenoAge modeli · %100 tarayıcı içi hesaplama</figcaption>
+  </figure>
 
   <p>Bu sayfa verilerinizi saklamaz. Bütün hesaplamalar sizin tarayıcınızda yapılır. Ortak kullanılan bir cihazdaysanız sonucu kaydetmeden önce bir kez daha düşünün.</p>
 
@@ -43,9 +60,19 @@
     <p>RDW için laboratuvarınız RDW-CV (%) ve RDW-SD (fL) olmak üzere iki değer veriyorsa <strong>RDW-CV (%)</strong> değerini girin. Sonuçta hs-CRP ve CRP aynı testi ölçer; hangisi varsa onu kullanabilirsiniz.</p>
   </details>
 
+  <div class="demo-bar" id="demo-bar">
+    <span>Modeli hemen denemek için:</span>
+    <div class="demo-btns">
+      <button type="button" class="demo-btn" id="btn-demo-fill">Örnek 45 yaş profili doldur</button>
+      <button type="button" class="demo-btn ikincil" id="btn-demo-clear">Formu temizle</button>
+    </div>
+  </div>
+
   <div id="phenoAgeForm" class="bioageform">
     <code>Bu form JavaScript ile çalışır. Lütfen JavaScript’i açık bir tarayıcı kullanın. Form verilerinizi saklamaz ve rahatsız edici hiçbir şey yapmaz.</code>
   </div>
+
+  <section id="bioage-visual" class="bioage-visual" aria-label="Biyolojik yaş ve biyobelirteç katkı grafiği" hidden></section>
 
   <div id="resultWarnings"></div>
 

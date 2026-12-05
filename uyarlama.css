@@ -1,38 +1,237 @@
 /* Türkçe uyarlamaya özgü stiller (Doç. Dr. Miraç Barış Usta, 2026).
    Özgün hesaplayıcı bir iframe içinde çalışacak biçimde tasarlandığı için
-   bağımsız sayfada okunabilir bir genişlik ve sayfa kenar boşluğu eklenir. */
+   bağımsız sayfada okunabilir bir genişlik, 3 tema, yazı ölçeği ve biyobelirteç grafiği eklenir. */
+
+:root {
+  --yazi-olcek: 1;
+  --accent-emerald: #1a6b6b;
+  --accent-amber: #b85d19;
+  color-scheme: light;
+}
+
+.theme-sepia {
+  --calc-bg: #f3ead8;
+  --calc-text: #271f16;
+  --calc-text-muted: #665745;
+  --calc-text-faint: #8c7b66;
+  --calc-accent: #165e62;
+  --calc-link: #165e62;
+  --calc-input-bg: #fcf8ef;
+  --calc-input-border: #cbb99b;
+  --calc-btn-bg: #e9dec8;
+  --calc-btn-hover: #dfd1b7;
+  --calc-border: #d7c7aa;
+  --calc-card-bg: #faf4e6;
+  --calc-card-border: #d9cab0;
+  color-scheme: light;
+}
+
+.theme-dark {
+  --accent-emerald: #4fd1c5;
+  --accent-amber: #f6ad55;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--calc-bg);
+  font-size: calc(16px * var(--yazi-olcek, 1));
+  overflow-x: clip;
+}
 
 body {
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 16px 18px 48px;
+  padding: 14px 18px 48px;
   box-sizing: border-box;
+  font-size: 1rem;
+  line-height: 1.58;
+  overflow-x: clip;
+}
+
+.ust-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--calc-border);
 }
 
 .ust-gezinme {
   font-size: 0.9rem;
-  margin-bottom: 1rem;
   color: var(--calc-text-muted);
 }
-.ust-gezinme a { color: var(--calc-link); text-decoration: none; }
+.ust-gezinme a { color: var(--calc-link); text-decoration: none; font-weight: 500; }
 .ust-gezinme a:hover { text-decoration: underline; }
 
+.ust-arac { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.tema-grup {
+  display: inline-flex;
+  align-items: center;
+  background: var(--calc-btn-bg);
+  border: 1px solid var(--calc-border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.tema-grup button {
+  border: 0;
+  background: transparent;
+  color: var(--calc-text-muted);
+  font: 600 12px/1.2 inherit;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tema-grup button[aria-pressed="true"] {
+  background: var(--calc-input-bg);
+  color: var(--calc-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .14);
+}
+.yazi-btn {
+  border: 1px solid var(--calc-border);
+  background: var(--calc-input-bg);
+  color: var(--calc-text);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: 700 13px/1.2 Georgia, serif;
+  cursor: pointer;
+}
+.yazi-btn.buyuk {
+  border-color: var(--calc-accent);
+  color: var(--calc-accent);
+}
+
+/* Kapak levhası */
+.kapak-levha {
+  margin: 16px 0 18px;
+  background: var(--calc-card-bg);
+  border: 1px solid var(--calc-card-border);
+  border-radius: 14px;
+  padding: 10px;
+}
+.kapak-levha img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid var(--calc-border);
+}
+.theme-dark .kapak-levha img { filter: brightness(0.91) contrast(1.04); }
+.kapak-levha figcaption {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--calc-text-muted);
+  text-align: center;
+}
+
+/* Hızlı deneme çubuğu */
+.demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: var(--calc-card-bg);
+  border: 1px solid var(--calc-card-border);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--calc-text-muted);
+}
+.demo-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-btn {
+  font: 600 0.85rem/1.2 inherit;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--calc-accent);
+  background: var(--calc-accent);
+  color: #fff;
+  cursor: pointer;
+}
+.theme-dark .demo-btn { color: #111622; }
+.demo-btn.ikincil {
+  background: var(--calc-input-bg);
+  color: var(--calc-text);
+  border-color: var(--calc-border);
+}
+.demo-btn:hover { filter: brightness(1.06); }
+
+/* Canlı SVG Biyolojik Yaş & Biyobelirteç Katkı Paneli */
+.bioage-visual {
+  margin: 18px 0;
+  background: var(--calc-card-bg);
+  border: 1px solid var(--calc-card-border);
+  border-radius: 14px;
+  padding: 18px;
+}
+.bv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+}
+.bv-head h2 { margin: 0; font-size: 1.08rem; }
+.bv-delta {
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--calc-input-bg);
+  border: 1px solid var(--calc-border);
+}
+.bv-delta.genc { color: var(--accent-emerald); border-color: var(--accent-emerald); }
+.bv-delta.ileri { color: var(--accent-amber); border-color: var(--accent-amber); }
+.bv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.bv-gauge svg { width: 100%; height: auto; display: block; max-width: 220px; margin: 0 auto; }
+.bv-bars svg { width: 100%; height: auto; display: block; }
+.bv-note {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--calc-border);
+  font-size: 0.78rem;
+  color: var(--calc-text-muted);
+}
+
 details.nasil {
-  margin: 1rem 0 1.25rem;
+  margin: 1rem 0 1.1rem;
   padding: 0.75rem 1rem;
   border: 1px solid var(--calc-card-border);
   background: var(--calc-card-bg);
-  border-radius: 8px;
+  border-radius: 10px;
 }
 details.nasil summary { cursor: pointer; font-weight: 600; }
 details.nasil p { margin: 0.6rem 0 0; line-height: 1.55; }
 
 .uyarlayan-notu {
-  margin-top: 2.5rem;
+  margin-top: 2.2rem;
   padding: 1rem 1.25rem;
   border-left: 4px solid #b26a00;
   background: #fff6e5;
-  border-radius: 6px;
+  color: #2b2113;
+  border-radius: 8px;
+}
+.theme-sepia .uyarlayan-notu {
+  background: #f4e6ca;
+  border-left-color: #9b5808;
+}
+.theme-dark .uyarlayan-notu {
+  background: #2b2214;
+  color: #f0e3cc;
+  border-left-color: #e5a044;
 }
 .uyarlayan-notu h2,
 .kaynaklar h2 { font-size: 1.15rem; margin: 0 0 0.6rem; }
@@ -44,13 +243,27 @@ details.nasil p { margin: 0.6rem 0 0; line-height: 1.55; }
 
 .kaynaklar { margin-top: 2rem; }
 .kaynaklar ol { padding-left: 1.2rem; }
-.kaynaklar li { margin: 0.4rem 0; line-height: 1.5; font-size: 0.95rem; overflow-wrap: anywhere; }
+.kaynaklar li { margin: 0.4rem 0; line-height: 1.5; font-size: 0.94rem; overflow-wrap: anywhere; }
 
 .kunye {
   margin-top: 2rem;
   padding-top: 1rem;
   border-top: 1px solid var(--calc-border);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--calc-text-muted);
   line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .bv-grid { grid-template-columns: minmax(0, 1fr); }
+  .tema-grup .t-ad { display: none; }
+}
+@media (max-width: 520px) {
+  body { padding: 10px 12px 40px; }
+  .ust-bar { gap: 6px; }
+  .ust-gezinme { font-size: 0.82rem; }
+  .demo-bar { padding: 10px 12px; }
+  .demo-btns { width: 100%; }
+  .demo-btn { flex: 1 1 130px; text-align: center; }
+  .bioage-visual { padding: 14px 12px; }
 }
