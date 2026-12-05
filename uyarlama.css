@@ -267,3 +267,8 @@ details.nasil p { margin: 0.6rem 0 0; line-height: 1.55; }
   .demo-btn { flex: 1 1 130px; text-align: center; }
   .bioage-visual { padding: 14px 12px; }
 }
+@media print {
+  .ust-bar, .demo-bar, details.nasil, button, .share-actions { display: none !important; }
+  body, html { background: #ffffff !important; color: #111111 !important; padding: 0 !important; }
+  .kapak-levha, .bioage-visual, .uyarlayan-notu { break-inside: avoid; border-color: #bbb !important; background: #fff !important; }
+}
