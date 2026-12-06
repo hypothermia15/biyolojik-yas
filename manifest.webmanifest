@@ -1,0 +1,18 @@
+{
+  "name": "Biyolojik Yaş Hesaplayıcı (PhenoAge)",
+  "short_name": "PhenoAge",
+  "description": "Rutin kan tahlilindeki 9 biyobelirteçten Levine PhenoAge yöntemiyle biyolojik yaş hesaplayıcı.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f5e6e",
+  "icons": [
+    {
+      "src": "og-image.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
