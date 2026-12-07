@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Biyolojik Yaş Hesaplayıcı (PhenoAge — Türkçe Bilgilendirme Uyarlaması)"
+message: "Bu eğitim kaynağını ders, seminer veya akademik çalışmalarda kullanırsanız lütfen özgün eseri ve Türkçe uyarlamayı aşağıdaki bilgilerle kaynak gösteriniz."
+type: software
+authors:
+  - given-names: "Miraç Barış"
+    family-names: "Usta"
+    orcid: "https://orcid.org/0000-0002-1573-3165"
+    affiliation: "Ondokuz Mayıs Üniversitesi Tıp Fakültesi, Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları Anabilim Dalı"
+  - name: "The Longevity Initiative"
+  - given-names: "Andrew"
+    family-names: "Steele"
+repository-code: "https://github.com/hypothermia15/biyolojik-yas"
+url: "https://hypothermia15.github.io/biyolojik-yas/"
+license: CC0-1.0
+version: "3.0.0"
+date-released: "2026-12-07"
+keywords:
+  - phenoage
+  - biological-age
+  - biomarkers
+  - aging
+  - preventive-medicine

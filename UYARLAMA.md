@@ -27,3 +27,8 @@ Uyarlamanın dayandığı özgün sürüm: `2c2bffb` (22 Temmuz 2026). `main` da
 2. Liu Z, Kuo PL, Horvath S, Crimmins E, Ferrucci L, Levine M. A new aging measure captures morbidity and mortality risk across diverse subpopulations from NHANES IV: A cohort study. *PLoS Med*. 2018;15(12):e1002718. doi:10.1371/journal.pmed.1002718
 
 Künyeler PubMed kayıtlarından doğrulanmıştır.
+
+## 7 Aralık 2026 Güncellemesi
+
+- **Veri kaydetmeme:** Kişisel kan tahlili değerlerinin ve doğum tarihinin `localStorage` (`phenoage_last_entry`) üzerinde kalıcı saklanması kaldırıldı; yalnızca bağlantı kopyalama ve CSV indirme korundu.
+- **Çevrimdışı PWA & Erişilebilirlik:** `sw.js` (`v3`) içine `config/` ve `strings/` dosyaları eklendi; `<main>` erişilebilirlik bölgesi, `CITATION.cff` ve 2 ek doğrulanmış biyolojik yaşlanma kaynağı (`10.1073/pnas.1506264112`, `10.1111/acel.13080`) eklendi.

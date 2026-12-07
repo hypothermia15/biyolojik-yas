@@ -1446,8 +1446,7 @@ function createFormElements() {
 // The one thing true of all three goes in the shared intro above the tabs.
 var SAVE_TABS = [
   { id: 'link', label: 'save_tab_link', note: 'save_privacy_note' },
-  { id: 'csv', label: 'save_tab_csv', note: 'save_csv_note' },
-  { id: 'browser', label: 'save_tab_browser', note: 'save_browser_warning' }
+  { id: 'csv', label: 'save_tab_csv', note: 'save_csv_note' }
 ];
 
 function buildSaveSection() {
@@ -1850,49 +1849,21 @@ function handleCSVUpload(fileInput) {
   fileInput.value = '';
 }
 
-// --- localStorage persistence ---
+// --- Veri kaydetmeme ilkesi: kan tahlili ve doğum tarihi tarayıcıda saklanmaz ---
 
 var STORAGE_KEY = 'phenoage_last_entry';
 
 function saveToLocalStorage() {
-  try {
-    var data = {
-      dob: document.getElementById('dob').value,
-      testdate: document.getElementById('testdate').value,
-      tests: []
-    };
-    for (var i = 0; i < formTests.length; i++) {
-      var input = document.getElementById(formTests[i].id);
-      var unitSelect = document.getElementById(formTests[i].id + 'Unit');
-      data.tests.push({
-        id: formTests[i].id,
-        value: input.value,
-        units: unitSelect.options[unitSelect.selectedIndex].text,
-        isDefault: input.classList.contains('default-value')
-      });
-    }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch (e) {
-    // localStorage may be unavailable (private browsing, etc.)
-  }
+  // Kişisel biyobelirteç verileri tarayıcıda kalıcı saklanmaz.
 }
 
 function loadFromLocalStorage() {
-  try {
-    var json = localStorage.getItem(STORAGE_KEY);
-    if (!json) return null;
-    return JSON.parse(json);
-  } catch (e) {
-    return null;
-  }
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  return null;
 }
 
 function clearLocalStorage() {
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-    var notice = document.getElementById('storageNotice');
-    if (notice) notice.textContent = t('storage_cleared');
-  } catch (e) {}
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
 }
 
 // --- Startup ---

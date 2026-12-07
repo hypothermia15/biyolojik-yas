@@ -1,13 +1,23 @@
 'use strict';
-const CACHE = 'biyolojik-yas-v2';
+const CACHE = 'biyolojik-yas-v3';
 const CORE = [
   "./",
   "./index.html",
   "./uyarlama.css",
-  "./phenoage.js",
+  "./phenoage.js?v=3",
   "./gorsel-ek.js",
   "./share-card.js",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./config/bounds.csv",
+  "./config/conversions.csv",
+  "./config/defaults.csv",
+  "./config/overrides.csv",
+  "./config/tests.csv",
+  "./config/uncertainty.csv",
+  "./strings/en.json",
+  "./strings/tr.json",
+  "./shared/card-kit.js",
+  "./shared/embed.css"
 ];
 
 self.addEventListener('install', event => {
@@ -29,7 +39,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || url.pathname.includes('/api/')) return;
+  if (url.origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request)
       .then(resp => {
