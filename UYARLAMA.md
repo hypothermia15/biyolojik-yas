@@ -31,4 +31,4 @@ Künyeler PubMed kayıtlarından doğrulanmıştır.
 ## 7 Aralık 2026 Güncellemesi
 
 - **Veri kaydetmeme:** Kişisel kan tahlili değerlerinin ve doğum tarihinin `localStorage` (`phenoage_last_entry`) üzerinde kalıcı saklanması kaldırıldı; yalnızca bağlantı kopyalama ve CSV indirme korundu.
-- **Çevrimdışı PWA & Erişilebilirlik:** `sw.js` (`v3`) içine `config/` ve `strings/` dosyaları eklendi; `<main>` erişilebilirlik bölgesi, `CITATION.cff` ve 2 ek doğrulanmış biyolojik yaşlanma kaynağı (`10.1073/pnas.1506264112`, `10.1111/acel.13080`) eklendi.
+- **Çevrimdışı PWA & Erişilebilirlik:** `sw.js` (`v4`) içine `config/` ve `strings/` dosyaları eklendi; `<main>` erişilebilirlik bölgesi, `CITATION.cff`, 2 ek doğrulanmış biyolojik yaşlanma kaynağı (`10.1073/pnas.1506264112`, `10.1111/acel.13080`) ve ilk ekran *"Bu ne · Kimin için · Nasıl kullanılır ve sınırlar"* pusulası eklendi.

@@ -1,9 +1,9 @@
 'use strict';
-const CACHE = 'biyolojik-yas-v3';
+const CACHE = 'biyolojik-yas-v4';
 const CORE = [
   "./",
   "./index.html",
-  "./uyarlama.css",
+  "./uyarlama.css?v=3",
   "./phenoage.js?v=3",
   "./gorsel-ek.js",
   "./share-card.js",

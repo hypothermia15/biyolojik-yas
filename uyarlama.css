@@ -48,6 +48,33 @@ body {
   overflow-x: clip;
 }
 
+.ilk-pusula {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.pusula-kart {
+  background: var(--calc-card-bg, rgba(128,128,128,0.06));
+  border: 1px solid var(--calc-border, rgba(128,128,128,0.22));
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.pusula-kart b {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-emerald);
+  margin-bottom: 2px;
+}
+@media (max-width: 680px) {
+  .ilk-pusula { grid-template-columns: 1fr; gap: 6px; }
+  .ust-gezinme a, .tema-grup button, .yazi-btn, .demo-btn { min-height: 42px; display: inline-flex; align-items: center; }
+}
+
 .ust-bar {
   display: flex;
   align-items: center;
