@@ -1,11 +1,12 @@
 'use strict';
-const CACHE = 'biyolojik-yas-v4';
+const CACHE = 'biyolojik-yas-v5';
 const CORE = [
   "./",
   "./index.html",
   "./uyarlama.css?v=3",
   "./phenoage.js?v=3",
   "./gorsel-ek.js",
+  "./assets/img/kapak-levha.jpg",
   "./share-card.js",
   "./manifest.webmanifest",
   "./config/bounds.csv",
