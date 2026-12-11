@@ -32,3 +32,8 @@ Künyeler PubMed kayıtlarından doğrulanmıştır.
 
 - **Veri kaydetmeme:** Kişisel kan tahlili değerlerinin ve doğum tarihinin `localStorage` (`phenoage_last_entry`) üzerinde kalıcı saklanması kaldırıldı; yalnızca bağlantı kopyalama ve CSV indirme korundu.
 - **Çevrimdışı PWA & Erişilebilirlik:** `sw.js` (`v4`) içine `config/` ve `strings/` dosyaları eklendi; `<main>` erişilebilirlik bölgesi, `CITATION.cff`, 2 ek doğrulanmış biyolojik yaşlanma kaynağı (`10.1073/pnas.1506264112`, `10.1111/acel.13080`) ve ilk ekran *"Bu ne · Kimin için · Nasıl kullanılır ve sınırlar"* pusulası eklendi.
+
+### 11 Aralık 2026 — Ruhsal Gelişim Atlası Bilimsel Eki ve GitHub Pro Yönetişimi
+- Özgün etkileşimli deneyime dokunmadan izole `atlas-bilim.css`, `atlas-veri.js` ve `atlas-bilim.js` modülü eklendi.
+- Açık / Sepya / Koyu okuma temaları, `A− / Aa / A+` yazı ölçeği, `/` ve `Ctrl+K` anlık arama, 4 gelişimsel/nörobiyolojik derinlik kartı, 3 kurgusal ÇRS eğitim vakası ve **17 PubMed/Crossref doğrulamalı DOI** kütüphanesi bütünleştirildi.
+- `.github/CODEOWNERS`, `.github/copilot-instructions.md` ve otomatik bütünlük doğrulama CI akışı (`.github/workflows/dogrulama.yml`) eklendi.

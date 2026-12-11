@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'biyolojik-yas-v5';
+const CACHE = 'biyolojik-yas-v6';
 const CORE = [
   "./",
   "./index.html",
@@ -9,6 +9,9 @@ const CORE = [
   "./assets/img/kapak-levha.jpg",
   "./share-card.js",
   "./manifest.webmanifest",
+  "./atlas-bilim.css?v=1",
+  "./atlas-veri.js?v=1",
+  "./atlas-bilim.js?v=1",
   "./config/bounds.csv",
   "./config/conversions.csv",
   "./config/defaults.csv",
