@@ -1,9 +1,9 @@
 > [!TIP]
-> **Canlı Uygulama (GitHub Pages):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/biyolojik-yas/) · **Tüm 27 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler)
+> **Sitede:** [miracbarisusta.com/biyolojik-yas](https://miracbarisusta.com/biyolojik-yas/) · **GitHub Pages (en güncel sürüm):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/biyolojik-yas/) · **Tüm 27 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler)
 
 # Biyolojik Yaş Hesaplayıcı (PhenoAge)
 
-[![Biyolojik Yaş Hesaplayıcı Önizleme](og-image.png)](https://hypothermia15.github.io/biyolojik-yas/)
+[![Biyolojik Yaş Hesaplayıcı Önizleme](og-image.png)](https://miracbarisusta.com/biyolojik-yas/)
 
 Rutin kan tahlilindeki **9 biyobelirteçten** (albümin, kreatinin, glukoz, CRP, lenfosit yüzdesi, MCV, RDW-CV, alkalen fosfataz, lökosit) ve takvim yaşından **PhenoAge** biyolojik yaş tahminini hesaplayan istemci taraflı Türkçe bilgilendirme aracı.
 
