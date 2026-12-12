@@ -7,7 +7,7 @@
 
 Rutin kan tahlilindeki **9 biyobelirteçten** (albümin, kreatinin, glukoz, CRP, lenfosit yüzdesi, MCV, RDW-CV, alkalen fosfataz, lökosit) ve takvim yaşından **PhenoAge** biyolojik yaş tahminini hesaplayan istemci taraflı Türkçe bilgilendirme aracı.
 
-- **Canlı sayfa:** https://hypothermia15.github.io/biyolojik-yas/
+- **Canlı sayfa:** https://miracbarisusta.com/biyolojik-yas/ (GitHub Pages'te en güncel sürüm: https://hypothermia15.github.io/biyolojik-yas/)
 - **Özgün çalışma:** [The Longevity Initiative](https://thelongevityinitiative.org) — [ajsteele/bioage](https://github.com/ajsteele/bioage) (CC0 1.0 kamu malı)
 - **Türkçe uyarlama:** Doç. Dr. Miraç Barış Usta · Değişiklik kaydı: [UYARLAMA.md](UYARLAMA.md) · Atıf: [CITATION.cff](CITATION.cff)
 
