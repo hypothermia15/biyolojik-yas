@@ -26,4 +26,4 @@ Rutin kan tahlilindeki **9 biyobelirteçten** (albümin, kreatinin, glukoz, CRP,
 
 ## Lisans
 
-Özgün kod ve model CC0 1.0 kamu malıdır; Türkçe çeviri ve uyarlama notları için bkz. [LICENSE](LICENSE) ve [UYARLAMA.md](UYARLAMA.md).
+Üst lisans (özgün kod ve model, CC0 1.0 kamu malı): [LICENSE](LICENSE); Türkçe çeviri ve uyarlama telifi: [NOTICE.md](NOTICE.md); uyarlama notları: [UYARLAMA.md](UYARLAMA.md).
